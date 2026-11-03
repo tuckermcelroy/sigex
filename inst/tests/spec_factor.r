@@ -27,6 +27,9 @@ spec_factor <- function(poly,eps=10^{-3})
   p <- length(poly)-1  # needs p even
   theta <- 1
   prod <- poly[p+1]
+  if(p > 0)
+  {
+    
   roots <- polyroot(poly)
 #  roots <- round(roots,digits=8)
 #  roots <- pracma::polyroots(poly)
@@ -39,6 +42,10 @@ spec_factor <- function(poly,eps=10^{-3})
   if(length(ind.mpi)>0) { roots.arg[ind.mpi] <- roots.arg[ind.mpi] + 2*pi }
   
   # sort roots by Arg
+  # Remark: these sorted roots may still have elements with Arg = -pi,
+  #  since we cannot modify u+iv to guarantee Arg = pi. But the cluster.begs
+  #  below is computed from roots.arg, and not Arg(roots), so the correct 
+  #  ordering of the roots is utilized.
   roots.ind <- order(roots.arg)
   roots <- roots[roots.ind]
   roots.mat <- matrix(roots,nrow=2)
@@ -67,6 +74,7 @@ spec_factor <- function(poly,eps=10^{-3})
       prod <- prod/(-cluster.roots[k])
     }
   }
+  } # end if p > 0
 
   factor <- Re(theta)*sqrt(Re(prod))
   return(factor)
