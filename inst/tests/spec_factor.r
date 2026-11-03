@@ -22,15 +22,15 @@ spec_factor <- function(poly,eps=10^{-3})
   # Outputs:
   #   factor: output vector of coefficients, of length p.2+1,
   #     such that poly == polymult(factor,rev(factor))
-  # Requires: polymult, pracma library
+  # Requires: polymult
   
   p <- length(poly)-1  # needs p even
   theta <- 1
   prod <- poly[p+1]
-#  roots <- polyroot(poly)
+  roots <- polyroot(poly)
 #  roots <- round(roots,digits=8)
-  roots <- pracma::polyroots(poly)
-  roots <- rep(roots$root, times = roots$mult)
+#  roots <- pracma::polyroots(poly)
+#  roots <- rep(roots$root, times = roots$mult)
   
   # need to make sure that all roots have -pi < Arg <= pi, 
   # by adding 2 pi to any argument equal to -pi
@@ -74,7 +74,7 @@ spec_factor <- function(poly,eps=10^{-3})
 
 ## Test cases
 
-library(pracma)
+#library(pracma)
 
 eps <- 10^{-3}
 
